@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ANGLE 泊車優惠計算機</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EC1D24">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#1a1a1a; --ink2:#666; --line:#e2e2e2; --card:#fff; --accent:#c8102e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif; color:var(--ink); background:#f5f5f7; padding:24px; }
+  .wrap { max-width:460px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:4px; }
+  .sub { color:var(--ink2); font-size:13px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+  label { display:block; font-size:13px; color:var(--ink2); margin-bottom:6px; }
+  input[type=time] { width:100%; font-size:20px; font-weight:600; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:14px; }
+  input[type=number] { width:100%; font-size:22px; font-weight:600; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:4px; }
+  .row { display:flex; gap:12px; }
+  .row > div { flex:1; }
+  .result { text-align:center; padding:20px 16px; background:#fafafa; border:1px solid var(--line); border-radius:12px; }
+  .big { font-size:34px; font-weight:800; color:var(--accent); }
+  .unit { font-size:14px; color:var(--ink2); }
+  .rows { display:flex; justify-content:space-around; margin-top:14px; flex-wrap:wrap; gap:8px; }
+  .rows .k { font-size:12px; color:var(--ink2); }
+  .rows .v { font-size:17px; font-weight:700; }
+  .breakdown { font-size:12px; color:var(--ink2); margin-top:12px; text-align:center; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  th,td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--ink2); font-weight:600; }
+  .note { font-size:11px; color:var(--ink2); line-height:1.6; margin-top:10px; }
+  .warn { color:var(--accent); font-weight:600; font-size:12px; margin-top:8px; white-space:pre-line; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="logo.svg" alt="The ANGLE" style="height:38px; display:block; margin-bottom:10px;">
+  <h1>泊車優惠計算機</h1>
+  <div class="sub">觀塘巧明街 98 號 · 時租 $26／小時 · 日泊 08:00–18:00 最多 $165</div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>入車時間</label>
+        <input type="time" id="tin" value="10:00">
+      </div>
+      <div>
+        <label>出車時間</label>
+        <input type="time" id="tout" value="14:00">
+      </div>
+    </div>
+    <label>即日消費金額（$）</label>
+    <input type="number" id="spend" min="0" step="10" value="0" inputmode="numeric">
+  </div>
+
+  <div class="card result">
+    <div>應付泊車費</div>
+    <div class="big" id="pay">$104</div>
+    <div class="unit">港幣</div>
+    <div class="rows">
+      <div><div class="k">泊車時數</div><div class="v" id="parkh">4 小時</div></div>
+      <div><div class="k">免費時數</div><div class="v" id="freeh">0 小時</div></div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">消費換領免費泊車（入車 10:00–22:00）</div>
+    <table>
+      <tr><th>即日電子消費滿</th><th>免費泊車</th></tr>
+      <tr><td>$100 或以上</td><td>1 小時</td></tr>
+      <tr><td>$200 或以上</td><td>2 小時</td></tr>
+      <tr><td>$300 或以上</td><td>3 小時（最高）</td></tr>
+    </table>
+    <div class="note">
+      · 時租 $26／小時，不足一小時亦當一小時<br>
+      · 日泊：只限 08:00–18:00 入車，最多 $165；早過 08:00 入車冇日泊、照計時租<br>
+      · 免費泊車優惠時段：入車 10:00–22:00<br>
+      · 登記地點：L2 顧客服務中心<br>
+      · 最多 2 張不同商戶即日發票及電子付款存根<br>
+      · 每次進出最多換領 3 小時免費；連其他推廣合共最多 5 小時
+    </div>
+    <div class="warn" id="warn"></div>
+  </div>
+</div>
+
+<script>
+  function toMin(t){ var p = t.split(':').map(Number); return p[0]*60 + p[1]; }
+  function tier(s){ return s>=300?3:s>=200?2:s>=100?1:0; }
+
+  function calc(){
+    var tin = document.getElementById('tin').value || '10:00';
+    var tout = document.getElementById('tout').value || '14:00';
+    var s = parseFloat(document.getElementById('spend').value) || 0;
+
+    var entryMin = toMin(tin);
+    var exitMin = toMin(tout);
+    if (exitMin <= entryMin) exitMin += 24*60;
+    var totalMin = exitMin - entryMin;
+    var totalH = totalMin / 60;
+
+    var inFree = (entryMin >= 10*60 && entryMin < 22*60);
+    var freeH = inFree ? tier(s) : 0;
+    freeH = Math.min(freeH, 3);
+
+    var dayMin = 0;
+    if (entryMin >= 8*60 && entryMin < 18*60) {
+      dayMin = Math.max(0, Math.min(exitMin, 18*60) - entryMin);
+    }
+    var dayFee = Math.min(Math.ceil(dayMin/60) * 26, 165);
+
+    var nonDayMin = totalMin - dayMin;
+    var nonDayFee = Math.ceil(nonDayMin/60) * 26;
+
+    var gross = dayFee + nonDayFee;
+    var pay = Math.max(0, gross - freeH * 26);
+
+    document.getElementById('parkh').textContent = totalH + ' 小時';
+    document.getElementById('freeh').textContent = freeH + ' 小時';
+    document.getElementById('pay').textContent = '$' + pay.toFixed(0);
+
+    var bd = '';
+    if (dayMin > 0) {
+      bd += '日間 08:00–18:00：' + (dayFee === 165 && Math.ceil(dayMin/60)*26 > 165 ? '封頂 $165' : '$' + dayFee);
+    }
+    if (nonDayMin > 0) {
+      bd += (bd ? '　+　' : '') + '其他時段：$' + nonDayFee;
+    }
+    if (freeH > 0) bd += (bd ? '　−　' : '') + '消費優惠免 ' + freeH + ' 小時（$' + (freeH*26) + '）';
+    document.getElementById('breakdown').textContent = bd;
+
+    var warn = '';
+    if (s > 0 && !inFree) warn = '⚠ 免費泊車優惠只限 10:00–22:00 入車，你嘅入車時間唔喺時段內，消費優惠唔適用。';
+    document.getElementById('warn').textContent = warn;
+  }
+  ['tin','tout','spend'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+</script>
+</body>
+</html>
