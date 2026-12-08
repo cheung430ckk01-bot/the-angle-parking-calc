@@ -1,16 +1,19 @@
 {
-  "name": "The ANGLE 泊車費計算機 v16",
+  "name": "The ANGLE 泊車費計算機",
   "short_name": "泊車計算機",
-  "start_url": "./",
+  "description": "The ANGLE 停車場收費計算工具",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f4f6",
-  "theme_color": "#1a4d8c",
+  "orientation": "portrait",
+  "background_color": "#0A0203",
+  "theme_color": "#0A0203",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
