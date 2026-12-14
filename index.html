@@ -14,169 +14,233 @@
 <link rel="manifest" href="manifest.json">
 <style>
   :root{
-    --ink:#0A0203; --ink2:#5C5C63; --ink3:#9A9AA2;
-    --line:#E8E8EC; --card:#fff; --bg:#F5F5F7;
-    --accent:#EC1D24; --accent2:#748D9A; --black:#0A0203;
-    --dino:#3EC8E0; --pink:#FF7475; --yellow:#FFD500; --blue:#499DF2;
-    --ok:#0f7b3f; --warnbg:#fff5f5;
+    --ink:#0A0203; --ink2:#5C5C63; --ink3:#8E8E96;
+    --line:#E8E8EC; --card:#FFFFFF; --bg:#F5F5F7;
+    --accent:#EC1D24; --accent-soft:#FFF1F2; --black:#0A0203;
+    --dino:#3EC8E0; --pink:#FF7475; --ok:#0F7B3F; --ok-soft:#ECFDF3; --warnbg:#FFF5F5;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{
     font-family:"GenSenRounded TC","GenSenRounded SC","PingFang HK","Hiragino Sans CB","Microsoft JhengHei",-apple-system,sans-serif;
     color:var(--ink); background:var(--bg);
-    padding:20px 16px calc(28px + env(safe-area-inset-bottom));
+    padding:20px 16px calc(32px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
+    min-height:100vh;
   }
-  .wrap{max-width:440px;margin:0 auto}
+  .wrap{max-width:460px;margin:0 auto}
 
   /* Header */
-  .hd{display:flex;align-items:center;gap:11px;margin-bottom:14px;position:relative}
-  .logo{height:38px;width:auto;display:block}
+  .hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;position:relative;padding-right:76px}
+  .logo{height:38px;width:auto;display:block;flex-shrink:0}
   .hd .titles{flex:1;min-width:0}
-  h1{font-size:18px;letter-spacing:-.2px;font-weight:800}
-  .sub{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.4}
-  .dino{position:absolute;right:-4px;top:-16px;width:74px;height:auto;pointer-events:none;
-    filter:drop-shadow(0 3px 8px rgba(10,2,3,.12))}
-  .dino.flip{transform:scaleX(-1)}
+  h1{font-size:19px;letter-spacing:-.2px;font-weight:800;line-height:1.2}
+  .sub{font-size:11.5px;color:var(--ink3);margin-top:3px;line-height:1.35}
+  .dino{position:absolute;right:-4px;top:-14px;width:74px;height:auto;pointer-events:none;
+    filter:drop-shadow(0 4px 10px rgba(10,2,3,.14))}
+
+  /* Responsive Grid */
+  .layout{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+  .col-left,.col-right{display:flex;flex-direction:column;gap:12px;min-width:0}
 
   /* Card */
-  .card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:12px;
+  .card{background:var(--card);border-radius:18px;padding:18px;
     box-shadow:0 1px 2px rgba(10,2,3,.05),0 8px 24px rgba(10,2,3,.06)}
+  .card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .card-title{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.3px}
+  .resetbtn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;
+    border:1px solid var(--line);background:#FAFAFB;color:var(--ink2);font-family:inherit;
+    font-size:11.5px;font-weight:700;cursor:pointer;transition:all .12s}
+  .resetbtn:hover{border-color:#D0D0D8;color:var(--ink);background:#F2F2F5}
+  .resetbtn:active{transform:scale(.96)}
 
-  /* Inputs */
-  .row{display:flex;gap:10px}
-  .row>div{flex:1;min-width:0}
-  .fld{margin-bottom:12px}
+  /* Date + Time Blocks */
+  .dt-group{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+  .dt-block{background:#FAFAFC;border:1px solid var(--line);border-radius:13px;padding:10px 11px}
+  .dt-row{display:grid;grid-template-columns:1.18fr .82fr;gap:8px}
+  .dt-row input{min-width:0}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-height:22px}
+  .label-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  label{display:block;font-size:12px;color:var(--ink2);font-weight:700;cursor:pointer}
+  .mini-btn{border:none;background:var(--accent-soft);color:var(--accent);font-family:inherit;
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;transition:all .12s;white-space:nowrap}
+  .mini-btn:hover{background:#FFE2E4}
+  .mini-btn:active{transform:scale(.95)}
+  .mini-btn.subtle{background:#EFEFF4;color:var(--ink2)}
+  .mini-btn.subtle:hover{background:#E3E3EA;color:var(--ink)}
+
+  .fld{margin-bottom:14px}
   .fld:last-child{margin-bottom:0}
-  label{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:5px;font-weight:600}
-  input{width:100%;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);
-    padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#FAFAFB;
-    text-align:center;transition:border-color .15s,background .15s;-moz-appearance:textfield}
-  input:focus{outline:none;border-color:var(--accent);background:#fff}
+  .manual-tag{display:none;font-size:10.5px;font-weight:700;color:#B45309;background:#FEF3C7;
+    padding:2px 7px;border-radius:6px;white-space:nowrap}
+  .manual-tag.show{display:inline-block}
+
+  input{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);
+    padding:10px 8px;border:1.5px solid var(--line);border-radius:10px;background:#FFFFFF;
+    text-align:center;transition:border-color .15s,background .15s,box-shadow .15s;-moz-appearance:textfield}
+  input[type=date]{font-size:14px;padding:10px 6px}
+  input[type=number]{font-size:17px;padding:11px 12px;background:#FAFAFB}
+  input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(236,29,36,.10)}
   input[type=number]::-webkit-outer-spin-button,
   input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  input[type=date]{font-size:14px}
 
-  /* Quick spend chips */
-  .chips{display:flex;gap:7px;margin-top:8px}
-  .chip{flex:1;padding:8px 4px;border:1.5px solid var(--line);background:#fbfbfc;border-radius:9px;
-    font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .12s}
-  .chip:active{transform:scale(.96)}
-  .chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  /* Quick overnight helper banner */
+  .quick-fix{display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+    background:#FFF8E6;border:1px solid #FDE68A;color:#8A5A00;border-radius:11px;padding:9px 11px;font-size:12px;font-weight:700}
+  .quick-fix.show{display:flex}
+  .quick-fix button{flex-shrink:0;border:none;background:var(--accent);color:#fff;font-family:inherit;
+    font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer}
+  .quick-fix button:active{transform:scale(.96)}
 
-  /* Result */
-  .result{text-align:center;padding:20px 16px 16px;position:relative;overflow:hidden;
-    background:linear-gradient(165deg,#141014 0%,#0A0203 55%,#1E1216 100%);border:none;
-    box-shadow:0 2px 4px rgba(10,2,3,.12),0 12px 32px rgba(10,2,3,.16)}
-  .result:before{content:"";position:absolute;top:-46px;right:-46px;width:150px;height:150px;
-    border-radius:50%;background:radial-gradient(circle,rgba(236,29,36,.30),transparent 70%)}
-  .result:after{content:"";position:absolute;bottom:-58px;left:-58px;width:130px;height:130px;
-    border-radius:50%;background:radial-gradient(circle,rgba(62,200,224,.20),transparent 70%)}
-  .rlabel{font-size:11.5px;color:rgba(255,255,255,.62);font-weight:600;letter-spacing:1.4px;position:relative;z-index:1}
-  .big{font-size:52px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1.05;margin:4px 0 2px;position:relative;z-index:1}
-  .big small{font-size:22px;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.85)}
-  .big small{font-size:20px;font-weight:700;letter-spacing:0}
-  .unit{font-size:10.5px;color:rgba(255,255,255,.45);letter-spacing:1.2px;position:relative;z-index:1}
+  /* Grace Period Toggle */
+  .grace-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#FAFAFB;
+    cursor:pointer;font-family:inherit;text-align:left;transition:all .15s;margin-bottom:14px}
+  .grace-btn:hover{border-color:#CFD0D8;background:#F3F4F7}
+  .grace-btn:active{transform:scale(.99)}
+  .grace-btn.on{border-color:#0F7B3F;background:var(--ok-soft)}
+  .grace-left{min-width:0}
+  .grace-title{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .grace-btn.on .grace-title{color:#0F7B3F}
+  .grace-sub{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.4}
+  .grace-btn.on .grace-sub{color:#166534;font-weight:600}
+  .switch-pill{width:42px;height:24px;border-radius:999px;background:#D6D7DF;position:relative;flex-shrink:0;transition:background .15s}
+  .switch-pill::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+  .grace-btn.on .switch-pill{background:#0F7B3F}
+  .grace-btn.on .switch-pill::after{transform:translateX(18px)}
+
+  /* Quick chips */
+  .freechips{display:flex;gap:7px;margin-top:8px}
+  .fchip,.schip{flex:1;padding:9px 4px;border:1.5px solid var(--line);background:#FAFAFB;border-radius:9px;
+    font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .12s}
+  .fchip:hover,.schip:hover{border-color:#D2D2DA;background:#F3F3F6}
+  .fchip:active,.schip:active{transform:scale(.96)}
+  .fchip.on,.schip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  .sub2{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.45}
+
+  /* Extra Bonus Offers (+1 hr each) */
+  .bonus-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .bonus-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:7px}
+  .bchip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+    padding:10px 12px;border:1.5px solid var(--line);background:#FAFAFB;border-radius:11px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:all .13s}
+  .bchip:hover{border-color:#D0D0DA;background:#F4F4F8}
+  .bchip:active{transform:scale(.98)}
+  .bchip.on{border-color:var(--accent);background:var(--accent-soft)}
+  .bchip-name{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .bchip.on .bchip-name{color:#B91C1C}
+  .bchip-tag{font-size:11px;font-weight:800;color:var(--ink2);background:#ECECF1;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .bchip.on .bchip-tag{background:var(--accent);color:#fff}
+  .bonus-summary{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2);background:#F4F5F8;
+    border-radius:9px;padding:8px 10px;line-height:1.5}
+  .bonus-summary b{color:var(--accent)}
+
+  /* Result Card (Dark Theme) */
+  .result{text-align:center;padding:22px 18px 18px;position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#171217 0%,#0A0203 55%,#201217 100%);border:none;
+    box-shadow:0 2px 6px rgba(10,2,3,.14),0 14px 36px rgba(10,2,3,.18);color:#fff}
+  .result:before{content:"";position:absolute;top:-48px;right:-48px;width:160px;height:160px;
+    border-radius:50%;background:radial-gradient(circle,rgba(236,29,36,.32),transparent 70%);pointer-events:none}
+  .result:after{content:"";position:absolute;bottom:-60px;left:-60px;width:140px;height:140px;
+    border-radius:50%;background:radial-gradient(circle,rgba(62,200,224,.22),transparent 70%);pointer-events:none}
+  .rlabel{font-size:11.5px;color:rgba(255,255,255,.68);font-weight:700;letter-spacing:1.4px;position:relative;z-index:1}
+  .big{font-size:54px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1.06;margin:4px 0 2px;
+    position:relative;z-index:1;font-variant-numeric:tabular-nums}
+  .big small{font-size:22px;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.86);margin-right:2px}
+  .unit{font-size:10.5px;color:rgba(255,255,255,.48);letter-spacing:1.2px;position:relative;z-index:1}
+
   .stats{display:flex;margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;position:relative;z-index:1}
-  .stat{flex:1;position:relative}
-  .stat+.stat::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
-  .stat .k{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:3px}
-  .stat .v{font-size:16px;font-weight:800;color:#fff}
-  .stat .v.na{color:#FF9AA0;font-size:12px;font-weight:700}
-  .badge{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;
-    padding:5px 12px;border-radius:20px;background:var(--accent);color:#fff;position:relative;z-index:1}
-  .badge.grey{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
+  .stat{flex:1;position:relative;padding:0 6px}
+  .stat+.stat::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:rgba(255,255,255,.15)}
+  .stat .k{font-size:11px;color:rgba(255,255,255,.58);margin-bottom:4px}
+  .stat .v{font-size:15.5px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.3}
+  .stat .v.na{color:#FF9AA0;font-size:13px;font-weight:700}
 
-  /* Breakdown */
-  .bd{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;text-align:left}
-  .bdrow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;color:var(--ink2)}
-  .bdrow span:last-child{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
-  .bdrow.dim{color:var(--ink3)}
-  .bdrow.dim span:last-child{color:var(--ink3);font-weight:600;text-decoration:line-through}
-  .bdrow.win span:last-child{color:var(--accent)}
-  .bdtitle{font-size:11px;font-weight:700;color:var(--ink3);margin:10px 0 2px;letter-spacing:.4px}
+  .badge-wrap{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;position:relative;z-index:1}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:20px;
+    background:var(--accent);color:#fff}
+  .badge.grey{background:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+  .badge.green{background:rgba(16,185,129,.24);color:#86EFAC;border:1px solid rgba(134,239,172,.28)}
 
-  /* Compare */
-  .cmp{display:flex;gap:10px;margin-top:4px}
-  .cmpbox{flex:1;border-radius:12px;padding:11px 9px;text-align:center;border:1.5px solid var(--line)}
-  .cmpbox.win{border-color:var(--accent);background:#f4f8fd}
-  .cmpbox .t{font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:.3px}
-  .cmpbox .v{font-size:25px;font-weight:800;margin:2px 0 1px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
-  .cmpbox.win .v{color:var(--accent)}
-  .cmpbox .s{font-size:9.5px;color:var(--ink3);line-height:1.35}
-  .cmpbox.win .s{color:var(--accent);font-weight:700}
-  .diffbar{text-align:center;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--ok);
-    background:#eef7f1;padding:7px 10px;border-radius:9px}
-  .diffbar.same{color:var(--ink2);background:#f2f2f4}
+  /* Result Action Buttons */
+  .actions{display:flex;justify-content:center;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
+  .togglebtn,.copybtn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.90);font-family:inherit;font-size:12px;
+    font-weight:700;padding:7px 14px;border-radius:20px;cursor:pointer;transition:all .14s}
+  .togglebtn:hover,.copybtn:hover{background:rgba(255,255,255,.17)}
+  .togglebtn:active,.copybtn:active{transform:scale(.96)}
+  .togglebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .copybtn.done{background:#0F7B3F;border-color:#0F7B3F;color:#fff}
 
-  /* Table */
-  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
-  .tbl td{padding:8px 2px;border-bottom:1px solid var(--line)}
-  .tbl tr:last-child td{border-bottom:none}
-  .tbl td:last-child{text-align:right;font-weight:650;white-space:nowrap}
-  .tbl .cap{color:var(--ink2)}
+  /* Breakdown (High-contrast dark theme) */
+  .bd{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;text-align:left;position:relative;z-index:1}
+  .bdtitle{font-size:11px;font-weight:700;color:rgba(255,255,255,.52);margin-bottom:6px;letter-spacing:.6px}
+  .bdrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;padding:5px 0;color:rgba(255,255,255,.82)}
+  .bdrow span:last-child{font-weight:700;color:#FFFFFF;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bdrow.subnote{font-size:11.5px;color:rgba(255,255,255,.55);padding-top:0}
+  .bdrow.subnote span:last-child{color:rgba(255,255,255,.62);font-weight:600}
+  .bdrow.subtotal{border-top:1px dashed rgba(255,255,255,.18);margin-top:5px;padding-top:8px;color:rgba(255,255,255,.92)}
+  .bdrow.subtotal span:last-child{color:#FFFFFF;font-weight:800}
+  .bdrow.save{color:#86EFAC}
+  .bdrow.save span:last-child{color:#4ADE80;font-weight:800}
+  .bdrow.finalrow{border-top:1px solid rgba(255,255,255,.20);margin-top:6px;padding-top:9px;font-size:14.5px;color:#FFFFFF}
+  .bdrow.finalrow span:last-child{color:#FF7A7E;font-weight:800;font-size:16px}
 
-  /* Notes */
-  .note{font-size:11px;color:var(--ink2);line-height:1.75;margin-top:10px;
-    padding-top:10px;border-top:1px solid var(--line)}
-  .note b{color:var(--ink);font-weight:650}
-  .alt{display:inline-block;font-size:10px;color:var(--accent);font-weight:600;margin-top:1px}
+  .basebox{display:none;margin-top:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+    border-radius:12px;padding:11px 13px;position:relative;z-index:1;text-align:left}
+  .basebox.show{display:block}
+  .basebox .bt{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.8px;margin-bottom:4px}
+  .basebox .bs{font-size:12px;color:rgba(255,255,255,.82);line-height:1.55}
 
-  .warn{background:var(--warnbg);border:1px solid #ffd9d9;color:#b3121f;font-size:11.5px;
-    line-height:1.6;padding:10px 12px;border-radius:10px;margin-top:10px;display:none}
+  .verdict{border-radius:12px;padding:11px 13px;margin-top:14px;font-size:12.5px;font-weight:700;line-height:1.55;position:relative;z-index:1}
+  .verdict.ok{background:#ECFDF3;color:#0F7B3F;border:1px solid #BBF7D0}
+  .verdict.warnv{background:#FFF8E6;color:#8A5A00;border:1px solid #FDE68A}
+  .verdict .vs{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* Rules & Alerts */
+  .tipbox{background:#F7F8FA;border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-size:12px;color:var(--ink2);line-height:1.75}
+  .tipbox summary{font-weight:800;color:var(--ink);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  .tipbox summary::-webkit-details-marker{display:none}
+  .tipbox summary::after{content:"▸";font-size:13px;color:var(--ink3);transition:transform .16s}
+  .tipbox details[open] summary::after{transform:rotate(90deg)}
+  .tipbox .inner{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+  .tipbox b,.tipbox strong{color:var(--ink)}
+
+  .warn{background:var(--warnbg);border:1px solid #FFD6D6;color:#B3121F;font-size:12px;
+    line-height:1.6;padding:10px 12px;border-radius:11px;margin-top:10px;display:none}
   .warn.show{display:block}
-  .info{background:#f2f6fb;border:1px solid #d6e3f2;color:#1a4d8c;font-size:11.5px;
-    line-height:1.6;padding:10px 12px;border-radius:10px;margin-top:10px;display:none}
+  .info{background:#F2F6FB;border:1px solid #D6E3F2;color:#1A4D8C;font-size:12px;
+    line-height:1.6;padding:10px 12px;border-radius:11px;margin-top:10px;display:none}
   .info.show{display:block}
-  .foot{text-align:center;font-size:10.5px;color:var(--ink3);margin-top:18px;line-height:1.9}
-  .footlinks{margin-bottom:8px}
-  .footlinks a{color:var(--ink2);text-decoration:none;font-weight:700;padding:4px 0}
-  .footlinks a:active{color:var(--accent)}
-  .footlinks .dot{margin:0 5px;color:#d0d0d6}
-  .foot .brand{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.8}
+
+  /* Footer */
+  .foot{text-align:center;font-size:11px;color:var(--ink3);margin-top:20px;line-height:1.9}
+  .footlinks{margin-bottom:6px}
+  .footlinks a{color:var(--ink2);text-decoration:none;font-weight:700;padding:4px 2px}
+  .footlinks a:hover,.footlinks a:active{color:var(--accent)}
+  .footlinks .dot{margin:0 6px;color:#CFCFD6}
+  .foot .brand{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.85}
   .foot .brand img{height:22px;width:auto}
 
-  /* 互動元件 */
-  .freechips{display:flex;gap:7px;margin-top:8px}
-  .fchip{flex:1;padding:9px 4px;border:1.5px solid var(--line);background:#FAFAFB;border-radius:9px;
-    font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .12s}
-  .fchip:active{transform:scale(.96)}
-  .fchip.on{border-color:var(--accent);background:var(--accent);color:#fff}
-  .schip{flex:1;padding:9px 4px;border:1.5px solid var(--line);background:#FAFAFB;border-radius:9px;
-    font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .12s}
-  .schip:active{transform:scale(.96)}
-  .schip.on{border-color:var(--accent);background:var(--accent);color:#fff}
-  .sub2{font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.45}
-  .basebox{display:none;margin-top:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
-    border-radius:12px;padding:11px 12px;position:relative;z-index:1}
-  .basebox.show{display:block}
-  .basebox .bt{font-size:10px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:1.2px;margin-bottom:3px}
-  .basebox .bv{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
-  .basebox .bs{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:3px;line-height:1.45}
-  .verdict{border-radius:12px;padding:11px 12px;margin-top:12px;font-size:12px;font-weight:650;line-height:1.55}
-  .verdict.ok{background:#eef7f1;color:#0f7b3f;border:1px solid #cbe7d7}
-  .verdict.warnv{background:#fff8e6;color:#8a6100;border:1px solid #ffe4a3}
-  .verdict .vs{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
-  .tipbox{background:#f7f9fb;border:1px solid var(--line);border-radius:11px;padding:10px 12px;
-    font-size:11px;color:var(--ink2);line-height:1.7;margin-top:10px}
-  .tipbox b{color:var(--ink)}
-  .kbd{font-family:ui-monospace,Menlo,monospace;background:#eef1f5;border-radius:4px;padding:1px 5px;
-    font-size:10.5px;font-weight:700;color:var(--ink)}
-
-  /* 手動加日 */
-  .togglebtn{display:inline-flex;align-items:center;gap:5px;margin-top:12px;background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-family:inherit;font-size:11px;
-    font-weight:700;padding:6px 13px;border-radius:20px;cursor:pointer;position:relative;z-index:1}
-  .togglebtn:active{transform:scale(.96)}
-  .togglebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
-  .overnight{display:none;margin-top:9px;gap:7px}
-  .overnight.show{display:flex}
-  .obtn{flex:1;padding:9px 4px;border:1.5px solid var(--line);background:#fbfbfc;border-radius:9px;
-    font-size:12px;font-weight:650;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .12s}
-  .obtn.on{border-color:var(--accent);background:var(--accent);color:#fff}
-  .obtn:active{transform:scale(.96)}
-
+  /* Tablet & Desktop: Auto Two-Column Layout */
+  @media (min-width: 860px){
+    body{padding:28px 28px 40px}
+    .wrap{max-width:980px}
+    .hd{margin-bottom:20px;padding-right:92px}
+    .logo{height:44px}
+    h1{font-size:23px}
+    .sub{font-size:12.5px}
+    .dino{width:86px;top:-16px;right:4px}
+    .layout{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px}
+    .col-right{position:sticky;top:24px}
+    .card{padding:22px}
+    .result{padding:26px 22px 22px}
+    .big{font-size:60px}
+    .bonus-grid{grid-template-columns:repeat(3,1fr)}
+    .bchip{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}
+  }
 </style>
 </head>
 <body>
@@ -186,93 +250,169 @@
     <img class="logo" src="assets/logo.svg" alt="The ANGLE">
     <div class="titles">
       <h1>泊車費計算機</h1>
-      <div class="sub">The ANGLE · 停車場收費計算</div>
+      <div class="sub">The ANGLE · 停車場收費計算（平日及公眾假期通用）</div>
     </div>
     <img class="dino" src="assets/dino.png" alt="" aria-hidden="true">
   </div>
-  <!-- 輸入 -->
-  <div class="card">
-    <div class="row fld">
-      <div>
-        <label>入車時間</label>
-        <input type="time" id="tin" value="09:30">
-      </div>
-      <div>
-        <label>出車時間</label>
-        <input type="time" id="tout" value="18:30">
-      </div>
-    </div>
-    <div class="overnight" id="overnightBar">
-      <button class="obtn on" data-d="0">即日出車</button>
-      <button class="obtn" data-d="1">跨日（+1 日）</button>
-    </div>
-    <div class="fld">
-      <label>客人消費金額（$）</label>
-      <input type="number" id="spend" min="0" step="10" value="0" inputmode="numeric" placeholder="0">
-      <div class="freechips" id="schips">
-        <button class="schip" data-v="0">$0</button>
-        <button class="schip" data-v="100">$100</button>
-        <button class="schip" data-v="200">$200</button>
-        <button class="schip" data-v="300">$300+</button>
-      </div>
-      <div class="sub2">每 $100 送 1 小時免費泊車，最多 3 小時</div>
-    </div>
 
-    <div class="fld">
-      <label>免費泊車時數</label>
-      <input type="number" id="free" min="0" max="3" step="1" value="0" inputmode="numeric" placeholder="0">
-      <div class="freechips" id="fchips">
-        <button class="fchip" data-v="0">無優惠</button>
-        <button class="fchip" data-v="1">免 1 小時</button>
-        <button class="fchip" data-v="2">免 2 小時</button>
-        <button class="fchip" data-v="3">免 3 小時</button>
-      </div>
-      <div class="sub2" id="freetip">可手動調整，請填實際送出時數</div>
-    </div>
-  </div>
-
-  <!-- 結果 -->
-  <div class="card result">
-    <div class="rlabel">應收泊車費</div>
-    <div class="big" id="pay">$0</div>
-    <div class="unit">港幣 HKD</div>
-
-    <div class="stats">
-      <div class="stat"><div class="k">泊車時數</div><div class="v" id="parkh">–</div></div>
-      <div class="stat"><div class="k">免費時數</div><div class="v" id="freeh">–</div></div>
-    </div>
-
-    <div id="badge"></div>
-
-    <button class="togglebtn" id="detailBtn" type="button">查看明細</button>
-
-    <div class="bd" id="bd" style="display:none"></div>
-
-    <div class="basebox" id="basebox">
-      <div class="bt">計費說明</div>
-      <div class="bs" id="basenote" style="font-size:11px;color:rgba(255,255,255,.62);line-height:1.5"></div>
-    </div>
-
-    <div class="verdict" id="verdict"></div>
-  </div>
-
-  <!-- 規則說明 -->
-  <div class="card">
-    <div class="tipbox" style="margin-top:0">
-      <details id="ruleDetails">
-        <summary>收費規則</summary>
-        <div class="inner">
-          <b>1. 時租</b>　$26 / 小時，不足一小時當一小時。<br>
-          <b>2. 日泊</b>　日泊時段 <strong>08:00–18:00</strong>，封頂 <strong>$165</strong>。<br>
-          <b>3. 08:00 前入車</b>　08:00 前嗰段按時租計，<strong>08:00 後照計日泊</strong>。<br>
-          <b>4. 消費優惠</b>　每 $100 送 1 小時，最多 3 小時；<strong>10:00 前入車做唔到</strong>。<br>
-          <b>5. 跨日</b>　出車時間早過入車，會自動當跨日計算。
+  <div class="layout">
+    <!-- 左欄：輸入 ＋ 收費規則 -->
+    <div class="col-left">
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">輸入泊車資料</div>
+          <button class="resetbtn" id="resetBtn" type="button">重設</button>
         </div>
-      </details>
+
+        <!-- 入車／出車日期與時間（支援過夜及泊多日） -->
+        <div class="dt-group">
+          <div class="dt-block">
+            <div class="label-row">
+              <label for="tin">入車日期與時間</label>
+              <div class="label-btns">
+                <button class="mini-btn subtle" id="inTodayBtn" type="button">今日</button>
+              </div>
+            </div>
+            <div class="dt-row">
+              <input type="date" id="din" aria-label="入車日期">
+              <input type="time" id="tin" value="09:30" aria-label="入車時間">
+            </div>
+          </div>
+
+          <div class="dt-block">
+            <div class="label-row">
+              <label for="tout">出車日期與時間</label>
+              <div class="label-btns">
+                <button class="mini-btn subtle" id="plusDayBtn" type="button">+1 日</button>
+                <button class="mini-btn" id="nowBtn" type="button">設為現在</button>
+              </div>
+            </div>
+            <div class="dt-row">
+              <input type="date" id="dout" aria-label="出車日期">
+              <input type="time" id="tout" value="18:30" aria-label="出車時間">
+            </div>
+          </div>
+        </div>
+
+        <!-- 出車早過入車快捷修正 -->
+        <div class="quick-fix" id="quickFix">
+          <span id="quickFixMsg">出車時間早過入車時間，是否過夜？</span>
+          <button id="quickFixBtn" type="button">改為翌日（+1 日）</button>
+        </div>
+
+        <!-- 額外 15 分鐘出車寬限開關 -->
+        <button class="grace-btn" id="graceBtn" type="button" aria-pressed="false">
+          <div class="grace-left">
+            <div class="grace-title">寬限出車 15 分鐘</div>
+            <div class="grace-sub" id="graceSub">開啟後按「出車時間 − 15 分鐘」計費（例如日泊 18:15 前出車免加鐘）</div>
+          </div>
+          <div class="switch-pill" aria-hidden="true"></div>
+        </button>
+
+        <!-- 基本消費 -->
+        <div class="fld">
+          <div class="label-row">
+            <label for="spend">客人消費金額（$）</label>
+          </div>
+          <input type="number" id="spend" min="0" step="10" value="0" inputmode="numeric" placeholder="0">
+          <div class="freechips" id="schips">
+            <button class="schip" data-v="0" type="button">$0</button>
+            <button class="schip" data-v="100" type="button">$100</button>
+            <button class="schip" data-v="200" type="button">$200</button>
+            <button class="schip" data-v="300" type="button">$300+</button>
+          </div>
+          <div class="sub2">每 $100（或 1,000 The Point 積分）送 1 小時，基本最多 3 小時</div>
+        </div>
+
+        <!-- 基本免費時數 -->
+        <div class="fld">
+          <div class="label-row">
+            <label for="free">基本免費泊車時數（上限 3 小時）</label>
+            <span class="manual-tag" id="manualTag">已手動調整</span>
+          </div>
+          <input type="number" id="free" min="0" max="3" step="1" value="0" inputmode="numeric" placeholder="0">
+          <div class="freechips" id="fchips">
+            <button class="fchip" data-v="0" type="button">無優惠</button>
+            <button class="fchip" data-v="1" type="button">免 1 小時</button>
+            <button class="fchip" data-v="2" type="button">免 2 小時</button>
+            <button class="fchip" data-v="3" type="button">免 3 小時</button>
+          </div>
+          <div class="sub2" id="freetip">按消費金額自動換算，亦可手動調整</div>
+        </div>
+
+        <!-- 額外免費泊車優惠（各 +1 小時，合共總上限 5 小時） -->
+        <div class="bonus-box">
+          <div class="label-row">
+            <label>額外泊車優惠（可多選，合共上限 5 小時）</label>
+          </div>
+          <div class="bonus-grid" id="bonusGrid">
+            <button class="bchip" data-key="shkp" data-label="新地會星級會員" type="button" aria-pressed="false">
+              <span class="bchip-name">新地會星級會員</span>
+              <span class="bchip-tag">+1 小時</span>
+            </button>
+            <button class="bchip" data-key="gold" data-label="The Point Gold" type="button" aria-pressed="false">
+              <span class="bchip-name">The Point Gold</span>
+              <span class="bchip-tag">+1 小時</span>
+            </button>
+            <button class="bchip" data-key="special" data-label="特別泊車優惠" type="button" aria-pressed="false">
+              <span class="bchip-name">特別泊車優惠</span>
+              <span class="bchip-tag">+1 小時</span>
+            </button>
+          </div>
+          <div class="bonus-summary" id="bonusSummary">目前優惠時數：基本 0 小時 ＋ 額外 0 小時 ＝ <b>0 小時</b>（每次最高 5 小時）</div>
+        </div>
+      </div>
+
+      <!-- 規則與提示卡 -->
+      <div class="card">
+        <div class="tipbox">
+          <details id="ruleDetails">
+            <summary>收費及優惠規則說明</summary>
+            <div class="inner">
+              <b>1. 時租</b>　$26 / 小時，不足一小時當一小時（平日、週末及公眾假期同價）。<br>
+              <b>2. 日泊</b>　每日 <strong>08:00–18:00</strong> 封頂 <strong>$165</strong>；過夜或泊多日時，每日日泊時段各自計算封頂，其餘夜間時段按時租計。<br>
+              <b>3. 08:00 前入車</b>　08:00 前嗰段按時租另計，<strong>08:00 後照計日泊</strong>。<br>
+              <b>4. 免費泊車優惠</b>　適用於 <strong>10:00–22:00 入車</strong>之 The Point 會員：每 $100 電子消費（或 1,000 積分）送 1 小時，基本最多 <strong>3 小時</strong>；連同商場推廣／新地會星級會員／The Point Gold 等額外優惠，<strong>每次合共最多 5 小時</strong>。<br>
+              <b>5. 日泊與優惠</b>　免費泊車優惠<strong>不可與日泊封頂（$165）同時扣減</strong>，只可扣減日泊封頂以外之時租時段。<br>
+              <b>6. 寛限 15 分鐘</b>　開啟後會把計費出車時間提前 15 分鐘計算（例如日泊 18:15 前出車免收 18:00 後加鐘費）。
+            </div>
+          </details>
+        </div>
+
+        <div class="warn" id="warn"></div>
+        <div class="info" id="info"></div>
+      </div>
     </div>
 
-    <div class="warn" id="warn"></div>
-    <div class="info" id="info"></div>
+    <!-- 右欄：深色結果卡 -->
+    <div class="col-right">
+      <div class="card result">
+        <div class="rlabel">應收泊車費</div>
+        <div class="big" id="pay">$0</div>
+        <div class="unit">港幣 HKD</div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">泊車時數</div><div class="v" id="parkh">–</div></div>
+          <div class="stat"><div class="k">實際扣免</div><div class="v" id="freeh">–</div></div>
+        </div>
+
+        <div class="badge-wrap" id="badge"></div>
+
+        <div class="actions">
+          <button class="togglebtn" id="detailBtn" type="button">查看明細</button>
+          <button class="copybtn" id="copyBtn" type="button">複製結果</button>
+        </div>
+
+        <div class="bd" id="bd" style="display:none"></div>
+
+        <div class="basebox" id="basebox">
+          <div class="bt">計費說明</div>
+          <div class="bs" id="basenote"></div>
+        </div>
+
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
   </div>
 
   <div class="foot">
@@ -291,351 +431,708 @@
 <script>
 const RATE = 26, DAY_CAP = 165;
 const DAY_START = 8*60, DAY_END = 18*60;
-const FREE_MAX = 3;
-// 優惠（消費泊車）只在 10:00 起可以做到；10:00 前入車一律做唔到
-const FREE_START = 10*60;
-// 消費換算：$100 → 1hr、$200 → 2hr、$300 → 3hr（每 $100 送 1 小時，上限 3 小時）
+const BASE_FREE_MAX = 3;
+const TOTAL_FREE_MAX = 5;       // 官方條款：基本＋額外推廣優惠每次合共最多 5 小時
+const FREE_START = 10*60;       // 10:00
+const FREE_END = 22*60;         // 22:00（官方條款：10:00–22:00 入車）
 const SPEND_UNIT = 100;
+const GRACE_MIN = 15;           // 出車寬限 15 分鐘
+
 function spendToHours(amount){
   const a = Math.max(0, Number(amount) || 0);
-  return Math.min(FREE_MAX, Math.floor(a / SPEND_UNIT + 1e-9));
+  return Math.min(BASE_FREE_MAX, Math.floor(a / SPEND_UNIT + 1e-9));
 }
-
-function toMin(t){ const p = (t||'0:0').split(':').map(Number); return p[0]*60 + (p[1]||0); }
-function ceilHours(min){ return Math.ceil(min/60 - 1e-9); }
+function toMin(t){
+  const p = (t || '0:0').split(':').map(Number);
+  return (p[0] || 0)*60 + (p[1] || 0);
+}
+function ceilHours(min){ return min <= 0 ? 0 : Math.ceil(min/60 - 1e-9); }
 function money(n){ return '$' + Math.round(n); }
 function fmtH(h){ const v = Math.round(h*10)/10; return Number.isInteger(v) ? String(v) : v.toFixed(1); }
-function hm(m){ m = m % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
+function hm(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
 
-// ================= 核心：系統基價 =================
-// 設計原則（v17 修訂）：
-//   1. 08:00 前入車 → 早段（入車→08:00）按時租獨立計，08:00 後照計日泊封頂
-//      （日泊時段 08:00–18:00 之字面解釋；系統流水 5611 亦如此計算）
-//   2. 08:00–18:00 入車 → 時租，日泊段超 $165 即封頂
-//   3. 18:00 後入車 → 純時租
-function calcBase(entryMin, exitMin){
-  const totalMin = exitMin - entryMin;
+function localDateStr(dateObj){
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
+}
+function parseYMD(str){
+  if (!str) return null;
+  const p = str.split('-').map(Number);
+  if (p.length !== 3 || p.some(isNaN)) return null;
+  return Date.UTC(p[0], p[1] - 1, p[2]);
+}
+function addDaysStr(str, delta){
+  const ms = parseYMD(str);
+  const dt = ms !== null ? new Date(ms + delta * 86400000) : new Date();
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
+}
+function shortDate(entryYMD, dayOffset){
+  const str = addDaysStr(entryYMD, dayOffset);
+  const p = str.split('-').map(Number);
+  return p[2] + '/' + p[1];
+}
+function fmtAbsLabel(entryYMD, absMin, showDate){
+  const d = Math.floor(absMin / 1440);
+  const t = hm(absMin);
+  return showDate ? (shortDate(entryYMD, d) + ' ' + t) : t;
+}
+
+// ================= 核心：支援單日／過夜／多日系統基價 =================
+// 規則：
+//   - 單日與原實測計法 100% 一致
+//   - 多日：每日 08:00–18:00 若該段進位時數 × $26 > $165 即各自封頂 $165，其餘連續非封頂時段按時租合併進位計
+//   - 08:00 前入車：入車至首日 08:00 按時租獨立進位計
+function calcBaseMulti(entryAbs, billExitAbs, entryYMD){
+  const totalMin = Math.max(0, billExitAbs - entryAbs);
   const totalCeil = ceilHours(totalMin);
 
-  // 08:00 前入車：早段（入車→08:00）獨立按時租進位計
-  const earlyEntry = entryMin < DAY_START;
-  const earlyMin = earlyEntry ? Math.max(0, Math.min(exitMin, DAY_START) - entryMin) : 0;
-  const earlyCeil = ceilHours(earlyMin);
-
-  // 日泊段起點：08:00 前入車 → 由 08:00 開始；否則由入車時間開始
-  const dayStartMin = earlyEntry ? DAY_START : entryMin;
-  const dayApplies = dayStartMin >= DAY_START && dayStartMin < DAY_END;
-
-  let dayMin = 0, dayHours = 0, dayRaw = 0, nightMin = 0, nightCeil = 0, dayCapped = false;
-  let base;
-
-  if (dayApplies){
-    // 08:00 後剩餘部分整體一次進位（唔可以日泊段／夜段各自進位）
-    const restMin = Math.max(0, exitMin - dayStartMin);
-    const restCeil = ceilHours(restMin);
-    const restRaw = restCeil * RATE;
-
-    // 只用「日泊時段內（08:00–18:00）」嘅時租去判斷有冇超過 $165
-    dayMin = Math.max(0, Math.min(exitMin, DAY_END) - dayStartMin);
-    dayHours = ceilHours(dayMin);
-
-    nightMin = Math.max(0, exitMin - DAY_END);
-    nightCeil = ceilHours(nightMin);
-
-    if (dayHours * RATE > DAY_CAP){
-      // 觸發封頂：日泊段實收 $165，18:00 後另計
-      dayCapped = true;
-      dayRaw = DAY_CAP;
-      base = earlyCeil * RATE + DAY_CAP + nightCeil * RATE;
-    } else {
-      // 未封頂：08:00 後整體一次進位（唔分日泊／夜段）
-      dayRaw = restRaw;
-      dayHours = restCeil;
-      base = earlyCeil * RATE + restRaw;
-    }
-  } else {
-    // 18:00 後入車：純時租
-    nightMin = Math.max(0, exitMin - entryMin);
-    nightCeil = ceilHours(nightMin);
-    base = totalCeil * RATE;
+  const segments = []; // { type: 'early'|'daycap'|'hourly', start, end, min, hours, rawCost, cost, dayIdx }
+  if (totalMin === 0){
+    return {
+      totalMin: 0, totalCeil: 0, segments, cappedDays: 0, hourlyHoursTotal: 0,
+      earlyEntry: false, earlyCeil: 0, dayAppliesSingle: false, dayOnlyHoursSingle: 0,
+      nightMinSingle: 0, base: 0
+    };
   }
 
-  return { totalMin, totalCeil, dayApplies, dayMin, dayHours, dayRaw,
-           nightMin, nightCeil, dayCapped, earlyEntry, earlyMin, earlyCeil, base };
+  const earlyEntry = entryAbs < DAY_START;
+  let earlyCeil = 0;
+  let curStart = entryAbs;
+
+  if (earlyEntry){
+    const earlyEnd = Math.min(billExitAbs, DAY_START);
+    const earlyMin = Math.max(0, earlyEnd - entryAbs);
+    earlyCeil = ceilHours(earlyMin);
+    if (earlyMin > 0){
+      segments.push({
+        type: 'early', start: entryAbs, end: earlyEnd,
+        min: earlyMin, hours: earlyCeil,
+        rawCost: earlyCeil * RATE, cost: earlyCeil * RATE, dayIdx: 0
+      });
+    }
+    curStart = DAY_START;
+  }
+
+  // 找出所有在 [curStart, billExitAbs] 內觸發日泊封頂（$165）的日泊時段
+  const cappedBlocks = [];
+  if (billExitAbs > curStart){
+    const lastDay = Math.floor((billExitAbs - 1) / 1440);
+    for (let d = 0; d <= lastDay; d++){
+      const wStart = d * 1440 + DAY_START;
+      const wEnd = d * 1440 + DAY_END;
+      const ovStart = Math.max(curStart, wStart);
+      const ovEnd = Math.min(billExitAbs, wEnd);
+      if (ovEnd > ovStart){
+        const ovMin = ovEnd - ovStart;
+        const ovHrs = ceilHours(ovMin);
+        if (ovHrs * RATE > DAY_CAP){
+          cappedBlocks.push({
+            dayIdx: d, start: ovStart, end: ovEnd,
+            min: ovMin, hours: ovHrs
+          });
+        }
+      }
+    }
+  }
+
+  // 依序建立「時租段」與「日泊封頂段」
+  let cursor = curStart;
+  for (let i = 0; i < cappedBlocks.length; i++){
+    const blk = cappedBlocks[i];
+    if (blk.start > cursor){
+      const gapMin = blk.start - cursor;
+      const gapHrs = ceilHours(gapMin);
+      segments.push({
+        type: 'hourly', start: cursor, end: blk.start,
+        min: gapMin, hours: gapHrs,
+        rawCost: gapHrs * RATE, cost: gapHrs * RATE,
+        dayIdx: Math.floor(cursor / 1440)
+      });
+    }
+    segments.push({
+      type: 'daycap', start: blk.start, end: blk.end,
+      min: blk.min, hours: blk.hours,
+      rawCost: blk.hours * RATE, cost: DAY_CAP,
+      dayIdx: blk.dayIdx
+    });
+    cursor = blk.end;
+  }
+  if (billExitAbs > cursor){
+    const tailMin = billExitAbs - cursor;
+    const tailHrs = ceilHours(tailMin);
+    segments.push({
+      type: 'hourly', start: cursor, end: billExitAbs,
+      min: tailMin, hours: tailHrs,
+      rawCost: tailHrs * RATE, cost: tailHrs * RATE,
+      dayIdx: Math.floor(cursor / 1440)
+    });
+  }
+
+  let base = 0, hourlyHoursTotal = 0;
+  for (let s = 0; s < segments.length; s++){
+    base += segments[s].cost;
+    if (segments[s].type !== 'daycap'){
+      hourlyHoursTotal += segments[s].hours;
+    }
+  }
+
+  // 單日輔助欄位（用於清晰計費說明）
+  const sameCalDay = billExitAbs <= 1440;
+  const dayAppliesSingle = sameCalDay && (curStart >= DAY_START && curStart < DAY_END) && (billExitAbs > curStart);
+  const dayMinSingle = dayAppliesSingle ? Math.max(0, Math.min(billExitAbs, DAY_END) - curStart) : 0;
+  const dayOnlyHoursSingle = ceilHours(dayMinSingle);
+  const nightMinSingle = dayAppliesSingle ? Math.max(0, billExitAbs - DAY_END) : 0;
+
+  return {
+    totalMin, totalCeil, segments,
+    cappedDays: cappedBlocks.length,
+    hourlyHoursTotal,
+    earlyEntry, earlyCeil,
+    dayAppliesSingle, dayMinSingle, dayOnlyHoursSingle, nightMinSingle,
+    base
+  };
 }
 
 // ================= 主計算 =================
-function calc(entryMin, exitMin, freeHInput){
-  const b = calcBase(entryMin, exitMin);
+function calc(entryAbs, billExitAbs, rawInMin, totalFreeInput, entryYMD){
+  const b = calcBaseMulti(entryAbs, billExitAbs, entryYMD);
+  const tooEarly = rawInMin < FREE_START;
+  const tooLate = rawInMin > FREE_END;
+  const eligible = !tooEarly && !tooLate;
 
-  // 10:00 前入車 → 完全做唔到泊車優惠
-  const eligible = entryMin >= FREE_START;
+  const freeH = eligible ? Math.max(0, Math.min(totalFreeInput || 0, TOTAL_FREE_MAX)) : 0;
 
-  let freeH = eligible ? Math.max(0, Math.min(freeHInput || 0, FREE_MAX)) : 0;
+  // 免費時數不可扣日泊封頂（$165）段，只可扣其餘時租段
+  const chargeableHrs = eligible ? b.hourlyHoursTotal : 0;
+  const freeApplied = Math.min(freeH, chargeableHrs);
 
-  // FIX-2：免費時數只可以扣「可扣減嘅計費小時」
-  //   - 10:00 前入車：做唔到優惠
-  //   - 封頂情況：只有 18:00 後嘅時租可以扣（日泊段已封頂，唔可以再扣）
-  //   - 其餘：整體可扣
-  let chargeableHrs;
-  if (!eligible){
-    chargeableHrs = 0;
-  } else if (b.dayApplies && b.dayCapped){
-    chargeableHrs = Math.max(0, b.nightCeil);
-  } else {
-    chargeableHrs = Math.max(0, b.totalCeil);
-  }
-  const freeCap = chargeableHrs;
-  const freeApplied = Math.min(freeH, freeCap);
-
-  // 應收 = 基價 − 優惠折抵（每個可扣小時 $26）
-  let final = b.base - freeApplied * RATE;
-  final = Math.max(0, final);
-
-  // 實際折抵金額（可能因封頂/早段而少於 freeApplied × 26）
+  const final = Math.max(0, b.base - freeApplied * RATE);
   const discount = b.base - final;
 
   return Object.assign({}, b, {
-    eligible, freeH, freeApplied, freeCap, chargeableHrs,
-    discount,
-    final,
-    systemBase: b.base
+    eligible, tooEarly, tooLate,
+    freeH, freeApplied, freeCap: chargeableHrs, chargeableHrs,
+    discount, final, systemBase: b.base
   });
 }
 
 const $ = id => document.getElementById(id);
-let detailVisible = false;   // 是否展開計費明細
-let dayOffset = 0;   // 0 = 即日出車，1 = 跨日 +1 日
-let forceSameDay = false;  // 用戶明確按「即日出車」
-let autoOvernight = false;
+let detailVisible = window.innerWidth >= 860;
+let graceOn = false;
+const bonusState = { shkp: false, gold: false, special: false };
+const bonusLabels = { shkp: '新地會星級會員', gold: 'The Point Gold', special: '特別泊車優惠' };
+let lastSummaryText = '';
+
+function initDefaultDates(){
+  const today = localDateStr(new Date());
+  $('din').value = today;
+  $('dout').value = today;
+}
+
+function getSelectedBonusKeys(){
+  return Object.keys(bonusState).filter(k => bonusState[k]);
+}
+
+function syncDetailButton(){
+  $('detailBtn').textContent = detailVisible ? '收起明細' : '查看明細';
+  $('detailBtn').classList.toggle('on', detailVisible);
+}
 
 function render(){
+  const today = localDateStr(new Date());
+  if (!$('din').value) $('din').value = today;
+  if (!$('dout').value) $('dout').value = $('din').value;
+
+  const din = $('din').value;
+  const dout = $('dout').value;
   const tin = $('tin').value || '09:30';
   const tout = $('tout').value || '18:30';
+
   const spend = Math.max(0, parseFloat($('spend').value) || 0);
-  const freeIn = Math.max(0, parseFloat($('free').value) || 0);
+  const baseFreeIn = Math.max(0, Math.min(BASE_FREE_MAX, Math.floor(parseFloat($('free').value) || 0)));
+  const selectedBonus = getSelectedBonusKeys();
+  const bonusHours = selectedBonus.length;
+  const rawTotalFree = baseFreeIn + bonusHours;
+  const cappedTotalFree = Math.min(TOTAL_FREE_MAX, rawTotalFree);
 
-  let entryMin = toMin(tin);
-  let exitMin = toMin(tout);
+  // 手動調整標示 & 優惠小計
+  const autoFreeFromSpend = spendToHours(spend);
+  const isManualFree = baseFreeIn !== autoFreeFromSpend;
+  $('manualTag').classList.toggle('show', isManualFree);
+  $('freetip').textContent = isManualFree
+    ? ('已手動調整（原本消費 ' + money(spend) + ' 對應 ' + autoFreeFromSpend + ' 小時）')
+    : '按消費金額自動換算，亦可手動調整';
 
-  // 10:00 前入車：優惠做唔到，免費時數強制歸零
-  const eligible = entryMin >= FREE_START;
-  const freeEffective = eligible ? freeIn : 0;
+  const capNote = rawTotalFree > TOTAL_FREE_MAX
+    ? ('（合計 ' + rawTotalFree + ' 小時，已按上限計 5 小時）')
+    : '（每次最高 5 小時）';
+  $('bonusSummary').innerHTML = '目前優惠時數：基本 ' + baseFreeIn + ' 小時 ＋ 額外 ' + bonusHours + ' 小時 ＝ <b>' + cappedTotalFree + ' 小時</b>' + capNote;
 
-  // FIX-4：跨日可以由用戶明確選擇
-  //   自動偵測：出車早過或等於入車 → 當跨日（+24 小時）
-  //   用戶按「即日出車」→ 強制唔加日，但出車時間必須晚過入車
-  autoOvernight = false;
-  let invalidSameDay = false;
-  if (dayOffset > 0){
-    exitMin += 24*60 * dayOffset;
-  } else if (forceSameDay){
-    // 強制即日：出車必須 >= 入車，否則視為輸入錯誤
-    invalidSameDay = exitMin < entryMin;
-  } else if (exitMin <= entryMin){
-    autoOvernight = true;
-    exitMin += 24*60;
-  }
-
-  // 顯示跨日選擇器（出車早過或等於入車時出現）
-  $('overnightBar').classList.toggle('show', toMin(tout) <= toMin(tin));
-  document.querySelectorAll('.obtn').forEach(b => {
-    b.classList.toggle('on', Number(b.dataset.d) === dayOffset);
-  });
-
-  const r = calc(entryMin, exitMin, freeEffective);
-
-  // 主結果（輸入有問題時唔顯示誤導金額）
-  if (invalidSameDay){
-    $('pay').innerHTML = '<small>$</small>—';
-    $('parkh').textContent = '—';
-    $('freeh').textContent = '—';
-    $('basenote').textContent = '出車時間早過入車時間，請檢查。';
-    $('badge').innerHTML = '<span class="badge grey">輸入有誤</span>';
-    $('bd').innerHTML = '';
-    $('bd').style.display = 'none';
-    $('basebox').classList.remove('show');
-    const vv = $('verdict');
-    vv.className = 'verdict warnv';
-    vv.innerHTML = '出車時間早過入車時間，請改選「跨日（+1 日）」或檢查輸入。';
-    $('warn').innerHTML = '出車時間早過入車時間，但已選擇「即日出車」。請檢查時間，或改選「跨日（+1 日）」。';
-    $('warn').classList.add('show');
-    $('info').innerHTML = '';
-    $('info').classList.remove('show');
-    document.querySelectorAll('.fchip').forEach(c => {
-      c.classList.toggle('on', Math.abs(Number(c.dataset.v) - freeIn) < 0.01);
-    });
-    return;
-  }
-
-  // 主結果
-  $('pay').innerHTML = '<small>$</small>' + Math.round(r.final);
-  $('parkh').textContent = fmtH(r.totalMin/60) + ' 小時' + (r.earlyEntry ? '（早段另計）' : '');
-  $('freeh').textContent = eligible ? (r.freeApplied + ' 小時') : '不適用';
-  $('freeh').classList.toggle('na', !eligible);
-
-  // 計費說明
-  let bn = '';
-  if (r.earlyEntry){
-    bn = '08:00 前入車：早段 ' + r.earlyCeil + 'hr 時租，08:00 後'
-       + (r.dayCapped ? '日泊封頂。' : '按時租計。');
-  } else if (r.dayApplies && r.dayCapped){
-    bn = '日泊 ' + r.dayHours + 'hr 超過 $165，已封頂。';
-  } else if (r.dayApplies){
-    bn = '日泊 ' + r.dayHours + 'hr，未達 $165 封頂。';
-  } else {
-    bn = '純時租，冇日泊。';
-  }
-  $('basenote').textContent = bn;
-
-  // Badge（FIX-2：文字必須同實際扣減一致）
-  let badge = '';
-  if (!eligible){
-    badge = '<span class="badge grey">10:00 前入車 · 做唔到優惠</span>'
-          + (r.earlyEntry ? ' <span class="badge grey">08:00 前入車 · 早段另計</span>' : '');
-  } else if (r.discount > 0){
-    if (r.freeApplied < r.freeH){
-      badge = '<span class="badge">優惠只可扣 ' + r.freeApplied + 'hr（送出 ' + r.freeH + 'hr）</span>';
-    } else {
-      badge = '<span class="badge">已扣減 ' + r.freeApplied + ' 小時免費泊車</span>';
-    }
-  } else if (r.freeH > 0 && r.freeCap === 0){
-    badge = '<span class="badge grey">此單優惠用唔到（無可扣時數）</span>';
-  } else if (r.dayApplies && r.dayCapped) badge = '<span class="badge grey">日泊封頂 $165 已生效</span>';
-  else if (r.dayApplies) badge = '<span class="badge grey">日泊時段 · 未達封頂</span>';
-  else if (r.earlyEntry) badge = '<span class="badge grey">08:00 前入車 · 早段另計</span>';
-  else badge = '<span class="badge grey">純時租計費</span>';
-  $('badge').innerHTML = badge;
-
-  // 拆解（拆解各行相加 = 系統基價）
-  let bd = '<div class="bdtitle">計費明細</div>';
-  if (r.earlyEntry){
-    bd += '<div class="bdrow"><span>入車至 08:00　' + r.earlyCeil + 'hr × $26</span><span>' + money(r.earlyCeil*RATE) + '</span></div>';
-    if (r.dayApplies){
-      bd += '<div class="bdrow"><span>08:00–18:00　' + r.dayHours + 'hr × $26</span><span>' + money(r.dayHours*RATE) + '</span></div>';
-      if (r.dayCapped){
-        bd += '<div class="bdrow win"><span>日泊封頂</span><span>−' + money(r.dayHours*RATE - DAY_CAP) + '</span></div>';
-      }
-      if (r.nightCeil > 0){
-        bd += '<div class="bdrow"><span>18:00 後　' + r.nightCeil + 'hr × $26</span><span>' + money(r.nightCeil*RATE) + '</span></div>';
-      }
-    } else {
-      bd += '<div class="bdrow"><span>08:00 後　' + r.nightCeil + 'hr × $26</span><span>' + money(r.nightCeil*RATE) + '</span></div>';
-    }
-  } else if (r.dayApplies && r.dayCapped){
-    bd += '<div class="bdrow"><span>08:00–18:00　' + r.dayHours + 'hr × $26</span><span>' + money(r.dayHours*RATE) + '</span></div>';
-    bd += '<div class="bdrow win"><span>日泊封頂</span><span>−' + money(r.dayHours*RATE - DAY_CAP) + '</span></div>';
-    if (r.nightCeil > 0){
-      bd += '<div class="bdrow"><span>18:00 後　' + r.nightCeil + 'hr × $26</span><span>' + money(r.nightCeil*RATE) + '</span></div>';
-    }
-  } else {
-    bd += '<div class="bdrow"><span>停泊 ' + r.totalCeil + 'hr × $26</span><span>' + money(r.totalCeil*RATE) + '</span></div>';
-  }
-  bd += '<div class="bdrow" style="border-top:1px solid var(--line);margin-top:4px;padding-top:7px"><span><b>系統基價</b></span><span><b>' + money(r.systemBase) + '</b></span></div>';
-  if (r.discount > 0){
-    bd += '<div class="bdrow win"><span>優惠免 ' + r.freeApplied + 'hr</span><span>−' + money(r.discount) + '</span></div>';
-  }
-  bd += '<div class="bdrow win"><span><b>應收</b></span><span><b>' + money(r.final) + '</b></span></div>';
-  $('bd').innerHTML = bd;
-  $('bd').style.display = detailVisible ? 'block' : 'none';
-  $('basebox').classList.toggle('show', detailVisible);
-
-  // 結論
-  const v = $('verdict');
-  if (!eligible){
-    v.className = 'verdict warnv';
-    v.innerHTML = '客人 ' + hm(entryMin) + ' 入車（10:00 前）→ 做唔到泊車優惠'
-                + (r.earlyEntry ? '；08:00 前時段另按時租計' : '')
-                + ' → <span class="vs">' + money(r.final) + '</span>';
-  } else if (r.discount === 0){
-    v.className = 'verdict ok';
-    if (r.freeH > 0 && r.freeCap === 0){
-      v.innerHTML = '此單冇可扣時數，優惠用唔到 → <span class="vs">' + money(r.final) + '</span>';
-    } else if (r.earlyEntry){
-      v.innerHTML = '08:00 前入車，早段另計時租 → <span class="vs">' + money(r.final) + '</span>';
-    } else {
-      v.innerHTML = '客人冇免費時數 → <span class="vs">' + money(r.final) + '</span>（同系統基價一致）';
-    }
-  } else if (r.final === 0){
-    v.className = 'verdict ok';
-    v.innerHTML = '優惠已全免 → <span class="vs">$0</span>';
-  } else {
-    v.className = 'verdict warnv';
-    v.innerHTML = '系統基價 <span class="vs">' + money(r.systemBase) + '</span> − 優惠 ' + r.freeApplied + 'hr（' + money(r.discount) + '）→ <span class="vs">' + money(r.final) + '</span>';
-  }
-
-  // 提示
-  let w = [], i = [];
-  if (autoOvernight) w.push('出車時間早過入車時間，已當跨日泊車計算（+24 小時）。如屬輸入錯誤請檢查。');
-  if (invalidSameDay) w.push('出車時間早過入車時間，但已選擇「即日出車」。請檢查時間，或改選「跨日（+1 日）」。');
-  if (!eligible){
-    w.push('入車時間 ' + tin + ' 喺 10:00 之前，客人做唔到消費泊車優惠，免費時數一律唔計。');
-  }
-  if (r.freeH > r.freeCap && r.freeCap > 0){
-    w.push('送出 ' + r.freeH + ' 小時優惠，但此單只有 ' + r.freeCap + ' 小時可扣，多出嘅優惠用唔到。');
-  }
-  if (r.dayApplies && r.dayCapped && r.nightCeil === 0 && r.freeH > 0){
-    i.push('日泊段已達 $165 封頂，而客人 18:00 前離場，冇可扣時數，優惠用唔到。');
-  }
-  if (r.earlyEntry){
-    i.push('08:00 前入車：入車至 08:00 嗰段按時租計 ' + r.earlyCeil + 'hr，08:00 後段可用日泊。');
-  }
-  $('warn').innerHTML = w.join('<br>');
-  $('warn').classList.toggle('show', w.length > 0);
-  $('info').innerHTML = i.join('<br>');
-  $('info').classList.toggle('show', i.length > 0);
-
-  // 快選按鈕狀態
+  // 同步快選及額外優惠按鈕樣式
   document.querySelectorAll('.fchip').forEach(c => {
-    c.classList.toggle('on', Math.abs(Number(c.dataset.v) - freeIn) < 0.01);
+    c.classList.toggle('on', Number(c.dataset.v) === baseFreeIn);
   });
   document.querySelectorAll('.schip').forEach(c => {
     const sv = Number(c.dataset.v);
     const hit = (sv === 0) ? spend === 0 : (spend >= sv && (sv === 300 || spend < sv + SPEND_UNIT));
     c.classList.toggle('on', hit);
   });
+  document.querySelectorAll('.bchip').forEach(c => {
+    const on = !!bonusState[c.dataset.key];
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  // 同步寬限按鈕
+  $('graceBtn').classList.toggle('on', graceOn);
+  $('graceBtn').setAttribute('aria-pressed', graceOn ? 'true' : 'false');
+  syncDetailButton();
+
+  // 計算日期與絕對分鐘
+  const inDayMs = parseYMD(din);
+  const outDayMs = parseYMD(dout);
+  const daySpan = Math.round((outDayMs - inDayMs) / 86400000);
+  const rawIn = toMin(tin);
+  const rawOut = toMin(tout);
+  const entryAbs = rawIn;
+  const exitAbs = daySpan * 1440 + rawOut;
+  const actualParkMin = exitAbs - entryAbs;
+
+  // 出車早過入車：顯示快捷修正列
+  const quickFix = $('quickFix');
+  if (actualParkMin < 0){
+    if (daySpan === 0){
+      $('quickFixMsg').textContent = '出車時間早過入車時間，係咪過夜車？';
+      $('quickFixBtn').textContent = '改為翌日（+1 日）';
+      quickFix.classList.add('show');
+    } else {
+      $('quickFixMsg').textContent = '出車日期早過入車日期，請修正日期。';
+      $('quickFixBtn').textContent = '設為同日';
+      quickFix.classList.add('show');
+    }
+
+    $('graceSub').textContent = graceOn
+      ? '已啟用寬限 15 分鐘（請先修正出車日期／時間）'
+      : '開啟後按「出車時間 − 15 分鐘」計費（例如日泊 18:15 前出車免加鐘）';
+
+    $('pay').innerHTML = '<small>$</small>—';
+    $('parkh').textContent = '—';
+    $('freeh').textContent = '—';
+    $('freeh').classList.remove('na');
+    $('badge').innerHTML = '<span class="badge grey">日期或時間輸入有誤</span>';
+    $('bd').innerHTML = '';
+    $('bd').style.display = 'none';
+    $('basebox').classList.remove('show');
+    const vv = $('verdict');
+    vv.className = 'verdict warnv';
+    vv.innerHTML = daySpan === 0
+      ? '出車時間早過入車時間；如係過夜泊車，可按左方「改為翌日（+1 日）」。'
+      : '出車日期早過入車日期，請檢查入車同出車日期。';
+    $('warn').innerHTML = '出車時間早過入車時間，請檢查日期同時間。';
+    $('warn').classList.add('show');
+    $('info').innerHTML = '';
+    $('info').classList.remove('show');
+    lastSummaryText = '';
+    return;
+  }
+  quickFix.classList.remove('show');
+
+  // 相同日期同時間（0 分鐘）
+  if (actualParkMin === 0){
+    const eligibleZero = rawIn >= FREE_START && rawIn <= FREE_END;
+    $('graceSub').textContent = graceOn
+      ? '已啟用寬限 15 分鐘'
+      : '開啟後按「出車時間 − 15 分鐘」計費（例如日泊 18:15 前出車免加鐘）';
+    $('pay').innerHTML = '<small>$</small>0';
+    $('parkh').textContent = '0 小時';
+    $('freeh').textContent = eligibleZero ? '0 小時' : '不適用';
+    $('freeh').classList.toggle('na', !eligibleZero);
+    $('badge').innerHTML = '<span class="badge grey">入車與出車時間相同</span>';
+    $('bd').innerHTML = '';
+    $('bd').style.display = 'none';
+    $('basebox').classList.remove('show');
+    const vv = $('verdict');
+    vv.className = 'verdict warnv';
+    vv.innerHTML = '入車同出車時間相同（' + tin + '）；如泊足 24 小時，請按出車日期旁「+1 日」。';
+    $('warn').innerHTML = '入車與出車時間相同，未計算收費。如停泊超過一日，請把出車日期設為翌日或之後。';
+    $('warn').classList.add('show');
+    $('info').innerHTML = '';
+    $('info').classList.remove('show');
+    lastSummaryText = '【The ANGLE 泊車費估算】\n入車：' + din + ' ' + tin + '　出車：' + dout + ' ' + tout + '（0 小時）\n應收泊車費：$0';
+    return;
+  }
+
+  // 計算套用 15 分鐘寬限後的計費出車時間
+  const billExitAbs = graceOn ? Math.max(entryAbs, exitAbs - GRACE_MIN) : exitAbs;
+  const isMultiDay = daySpan > 0;
+
+  if (graceOn){
+    const origLabel = fmtAbsLabel(din, exitAbs, isMultiDay);
+    const effLabel = fmtAbsLabel(din, billExitAbs, isMultiDay);
+    $('graceSub').textContent = '已啟用：計費出車時間由 ' + origLabel + ' 寬限至 ' + effLabel + '（扣 15 分鐘）';
+  } else {
+    $('graceSub').textContent = '開啟後按「出車時間 − 15 分鐘」計費（例如日泊 18:15 前出車免加鐘）';
+  }
+
+  const r = calc(entryAbs, billExitAbs, rawIn, cappedTotalFree, din);
+  const rNoGrace = graceOn ? calc(entryAbs, exitAbs, rawIn, cappedTotalFree, din) : r;
+  const graceSaved = Math.max(0, rNoGrace.final - r.final);
+
+  // 主結果
+  $('pay').innerHTML = '<small>$</small>' + Math.round(r.final);
+
+  // 泊車時數顯示（跨多日時加上日數提示，更直觀）
+  const actualHrs = actualParkMin / 60;
+  let parkText = fmtH(actualHrs) + ' 小時';
+  if (daySpan >= 1){
+    parkText += '（跨 ' + daySpan + ' 晚）';
+  } else if (r.earlyEntry){
+    parkText += '（含早段）';
+  }
+  $('parkh').textContent = parkText;
+  $('freeh').textContent = r.eligible ? (r.freeApplied + ' 小時') : '不適用';
+  $('freeh').classList.toggle('na', !r.eligible);
+
+  // 狀態標籤
+  let badges = [];
+  if (graceOn){
+    badges.push(graceSaved > 0
+      ? '<span class="badge green">已用 15 分鐘寬限（慳 ' + money(graceSaved) + '）</span>'
+      : '<span class="badge green">已啟用 15 分鐘寬限</span>');
+  }
+  if (!r.eligible){
+    badges.push(r.tooEarly
+      ? '<span class="badge grey">10:00 前入車 · 做唔到優惠</span>'
+      : '<span class="badge grey">22:00 後入車 · 做唔到優惠</span>');
+    if (r.earlyEntry) badges.push('<span class="badge grey">08:00 前入車 · 早段另計</span>');
+  } else if (r.totalMin === 0 && graceOn){
+    badges.push('<span class="badge green">15 分鐘寬限內離場免費</span>');
+  } else if (r.discount > 0){
+    if (r.freeApplied < r.freeH){
+      badges.push('<span class="badge">優惠只可扣 ' + r.freeApplied + ' 小時（已選 ' + r.freeH + ' 小時）</span>');
+    } else {
+      badges.push('<span class="badge">已扣減 ' + r.freeApplied + ' 小時免費泊車</span>');
+    }
+  } else if (r.freeH > 0 && r.freeCap === 0){
+    badges.push('<span class="badge grey">日泊封頂 · 此單無可扣時數</span>');
+  } else if (r.cappedDays > 1){
+    badges.push('<span class="badge grey">已套用 ' + r.cappedDays + ' 日日泊封頂</span>');
+  } else if (r.cappedDays === 1){
+    badges.push('<span class="badge grey">日泊封頂 $165 已生效</span>');
+  } else if (r.dayAppliesSingle){
+    badges.push('<span class="badge grey">日泊時段 · 未達封頂</span>');
+  } else {
+    badges.push('<span class="badge grey">純時租計費</span>');
+  }
+  $('badge').innerHTML = badges.join('');
+
+  // 計費明細（清晰逐段列出）
+  let bd = '<div class="bdtitle">計費明細' + (graceOn ? '（已扣 15 分鐘寬限）' : '') + '</div>';
+  if (r.totalMin === 0){
+    bd += '<div class="bdrow save"><span>15 分鐘出車寬限內離場</span><span>$0</span></div>';
+  } else {
+    const showDateInBd = isMultiDay || billExitAbs > 1440;
+    for (let i = 0; i < r.segments.length; i++){
+      const seg = r.segments[i];
+      if (seg.type === 'early'){
+        bd += '<div class="bdrow"><span>' + (showDateInBd ? shortDate(din, 0) + ' ' : '') + '入車至 08:00（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+      } else if (seg.type === 'daycap'){
+        const dPrefix = showDateInBd ? (shortDate(din, seg.dayIdx) + ' ') : '';
+        bd += '<div class="bdrow"><span>' + dPrefix + '日泊段 08:00–18:00（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.rawCost) + '</span></div>';
+        bd += '<div class="bdrow save"><span>' + dPrefix + '日泊封頂折扣</span><span>−' + money(seg.rawCost - DAY_CAP) + '</span></div>';
+      } else {
+        // 時租段
+        if (!showDateInBd && r.dayAppliesSingle && r.cappedDays === 0 && r.nightMinSingle > 0 && !r.earlyEntry){
+          bd += '<div class="bdrow"><span>合併時租（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+          bd += '<div class="bdrow subnote"><span>含 18:00 前約 ' + fmtH(r.dayMinSingle/60) + ' 小時 ＋ 18:00 後約 ' + fmtH(r.nightMinSingle/60) + ' 小時</span><span>未達日泊封頂</span></div>';
+        } else if (!showDateInBd && r.cappedDays === 1 && seg.start >= DAY_END){
+          bd += '<div class="bdrow"><span>18:00 後時租（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+        } else if (!showDateInBd && !r.earlyEntry && r.cappedDays === 0){
+          bd += '<div class="bdrow"><span>停泊時租（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+        } else if (!showDateInBd && r.earlyEntry && seg.start === DAY_START){
+          bd += '<div class="bdrow"><span>08:00 後時租（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+        } else {
+          const rangeLabel = fmtAbsLabel(din, seg.start, showDateInBd) + '–' + fmtAbsLabel(din, seg.end, showDateInBd);
+          bd += '<div class="bdrow"><span>時租 ' + rangeLabel + '（' + seg.hours + ' 小時 × $26）</span><span>' + money(seg.cost) + '</span></div>';
+        }
+      }
+    }
+  }
+
+  bd += '<div class="bdrow subtotal"><span>系統基價</span><span>' + money(r.systemBase) + '</span></div>';
+  if (r.discount > 0){
+    bd += '<div class="bdrow save"><span>免費泊車優惠（免 ' + r.freeApplied + ' 小時）</span><span>−' + money(r.discount) + '</span></div>';
+  }
+  bd += '<div class="bdrow finalrow"><span>應收泊車費</span><span>' + money(r.final) + '</span></div>';
+  $('bd').innerHTML = bd;
+  $('bd').style.display = detailVisible ? 'block' : 'none';
+  $('basebox').classList.toggle('show', detailVisible);
+
+  // 計費說明
+  let bn = '';
+  if (r.totalMin === 0){
+    bn = '停泊時間於 15 分鐘出車寬限之內，免收泊車費。';
+  } else if (isMultiDay){
+    bn = '跨日泊車（共 ' + fmtH(actualHrs) + ' 小時）：'
+       + (r.cappedDays > 0
+          ? ('當中 ' + r.cappedDays + ' 個日泊時段（08:00–18:00）各自以 $165 封頂，其餘夜間／非封頂時段按 $26/小時計算。')
+          : '期間各日泊時段均未達 $165 封頂，全程按時租 $26/小時計算。');
+  } else if (r.earlyEntry){
+    bn = '08:00 前入車：早段 ' + r.earlyCeil + ' 小時按時租另計；'
+       + (r.cappedDays > 0 ? '08:00 後已達日泊封頂（$165）。' : '08:00 後未達封頂，按時租計。');
+  } else if (r.cappedDays > 0){
+    bn = '日泊時段（08:00–18:00）已超過 $165，觸發日泊封頂。'
+       + (r.hourlyHoursTotal > 0 ? ' 18:00 後另計 ' + r.hourlyHoursTotal + ' 小時時租。' : '');
+  } else if (r.dayAppliesSingle){
+    bn = r.nightMinSingle > 0
+      ? ('日泊時段（18:00 前）為 ' + r.dayOnlyHoursSingle + ' 小時，未達 $165 封頂，故連同 18:00 後合併按時租 ' + r.totalCeil + ' 小時計算。')
+      : ('日泊時段 ' + r.dayOnlyHoursSingle + ' 小時，未達 $165 封頂，按時租計算。');
+  } else {
+    bn = '18:00 後入車，按純時租計算（沒有日泊封頂）。';
+  }
+  if (graceOn && graceSaved > 0){
+    bn += ' 已套用 15 分鐘寬限，幫客人慳咗 ' + money(graceSaved) + '。';
+  }
+  $('basenote').textContent = bn;
+
+  // 結論列
+  const v = $('verdict');
+  if (r.totalMin === 0 && graceOn){
+    v.className = 'verdict ok';
+    v.innerHTML = '15 分鐘出車寬限內離場 → <span class="vs">$0</span>';
+  } else if (!r.eligible){
+    v.className = 'verdict warnv';
+    const why = r.tooEarly ? '10:00 前' : '22:00 後';
+    v.innerHTML = '客人 ' + tin + ' 入車（' + why + '）→ 做唔到泊車優惠'
+                + (r.earlyEntry ? '；08:00 前時段另按時租計' : '')
+                + ' → <span class="vs">' + money(r.final) + '</span>';
+  } else if (r.discount === 0){
+    v.className = 'verdict ok';
+    if (r.freeH > 0 && r.freeCap === 0){
+      v.innerHTML = '日泊封頂後無可扣時數，優惠用唔到 → <span class="vs">' + money(r.final) + '</span>';
+    } else {
+      v.innerHTML = '應收泊車費 <span class="vs">' + money(r.final) + '</span>' + (graceOn && graceSaved > 0 ? '（已計 15 分鐘寬限）' : '（同系統基價一致）');
+    }
+  } else if (r.final === 0){
+    v.className = 'verdict ok';
+    v.innerHTML = '優惠已全免 → <span class="vs">$0</span>';
+  } else {
+    v.className = 'verdict warnv';
+    v.innerHTML = '系統基價 <span class="vs">' + money(r.systemBase) + '</span> − 優惠 ' + r.freeApplied + ' 小時（' + money(r.discount) + '）→ <span class="vs">' + money(r.final) + '</span>';
+  }
+
+  // 提示與警告訊息
+  let w = [], info = [];
+  if (r.tooEarly){
+    w.push('入車時間 ' + tin + ' 喺 10:00 之前，按官網條款做唔到免費泊車優惠。');
+  } else if (r.tooLate){
+    w.push('入車時間 ' + tin + ' 喺 22:00 之後，按官網條款做唔到免費泊車優惠（適用時段 10:00–22:00）。');
+  }
+  if (rawTotalFree > TOTAL_FREE_MAX){
+    w.push('已選優惠合計 ' + rawTotalFree + ' 小時，但商場規定每次進出最多可換領 ' + TOTAL_FREE_MAX + ' 小時，已自動按 5 小時上限計算。');
+  }
+  if (r.eligible && r.freeH > r.freeCap && r.freeCap > 0){
+    w.push('已選 ' + r.freeH + ' 小時優惠，但此單只有 ' + r.freeCap + ' 小時非封頂時租可扣，多出嘅 ' + (r.freeH - r.freeCap) + ' 小時用唔到。');
+  }
+  if (r.eligible && r.cappedDays > 0 && r.hourlyHoursTotal === 0 && r.freeH > 0){
+    info.push('日泊段已達 $165 封頂，而沒有 18:00 後或其他時租時段可扣，免費泊車優惠不可與日泊同時使用。');
+  }
+  if (r.eligible && baseFreeIn === 0 && (bonusState.shkp || bonusState.gold)){
+    info.push('溫馨提示：官網條款一般規定「新地會星級會員」及「The Point Gold」額外 1 小時須配合基本消費／積分換領使用，已照你選擇計入方便前線參考。');
+  }
+  if (r.earlyEntry){
+    info.push('08:00 前入車：入車至 08:00 嗰段按時租計 ' + r.earlyCeil + ' 小時，08:00 後段照計日泊。');
+  }
+  if (isMultiDay){
+    info.push('跨日／多日泊車已按每日 08:00–18:00 各自封頂 $165 計算，實際收費以停車場系統為準。');
+  }
+  $('warn').innerHTML = w.join('<br>');
+  $('warn').classList.toggle('show', w.length > 0);
+  $('info').innerHTML = info.join('<br>');
+  $('info').classList.toggle('show', info.length > 0);
+
+  // 預備複製摘要文字
+  const inStr = isMultiDay ? (shortDate(din, 0) + ' ' + tin) : tin;
+  const outStr = isMultiDay ? (shortDate(din, daySpan) + ' ' + tout) : tout;
+  const lines = [
+    '【The ANGLE 泊車費估算】',
+    '入車：' + inStr + '　出車：' + outStr + '（' + fmtH(actualHrs) + ' 小時' + (isMultiDay ? '，跨 ' + daySpan + ' 晚' : '') + '）'
+  ];
+  if (graceOn){
+    lines.push('寬限：已計出車寬限 15 分鐘' + (graceSaved > 0 ? '（慳 ' + money(graceSaved) + '）' : ''));
+  }
+  if (r.eligible && r.freeApplied > 0){
+    const parts = [];
+    if (baseFreeIn > 0) parts.push('基本 ' + baseFreeIn + ' 小時');
+    selectedBonus.forEach(k => parts.push(bonusLabels[k] + ' 1 小時'));
+    lines.push('優惠：' + parts.join(' ＋ ') + '（實際扣免 ' + r.freeApplied + ' 小時，減 ' + money(r.discount) + '）');
+  } else if (!r.eligible){
+    lines.push('優惠：' + (r.tooEarly ? '10:00 前' : '22:00 後') + '入車不適用');
+  } else if (cappedTotalFree > 0){
+    lines.push('優惠：已選 ' + cappedTotalFree + ' 小時（此單日泊封頂無可扣時數）');
+  }
+  lines.push('應收泊車費：' + money(r.final));
+  lastSummaryText = lines.join('\n');
 }
 
-// 輸入變動：時間改動時重設跨日選擇；優惠改動時保留
-['tin','tout'].forEach(id => {
-  const reset = () => { dayOffset = 0; forceSameDay = false; render(); };
-  $(id).addEventListener('input', reset);
-  $(id).addEventListener('change', reset);
+// 日期／時間事件
+$('din').addEventListener('change', () => {
+  // 若入車日期拉到晚過出車日期，自動同步出車日期免出錯
+  if ($('din').value && $('dout').value && $('din').value > $('dout').value){
+    $('dout').value = $('din').value;
+  }
+  render();
 });
-$('free').addEventListener('input', render);
-$('free').addEventListener('change', render);
+['dout','tin','tout'].forEach(id => {
+  $(id).addEventListener('input', render);
+  $(id).addEventListener('change', render);
+});
 
-// 明細切換
-$('detailBtn').addEventListener('click', () => {
-  detailVisible = !detailVisible;
-  $('detailBtn').textContent = detailVisible ? '收起明細' : '查看明細';
-  $('detailBtn').classList.toggle('on', detailVisible);
+// 入車設今日
+$('inTodayBtn').addEventListener('click', () => {
+  const today = localDateStr(new Date());
+  $('din').value = today;
+  if ($('dout').value < today) $('dout').value = today;
   render();
 });
 
-// 消費金額 → 自動換算免費時數
+// 出車 +1 日
+$('plusDayBtn').addEventListener('click', () => {
+  const baseDate = $('dout').value || $('din').value || localDateStr(new Date());
+  $('dout').value = addDaysStr(baseDate, 1);
+  render();
+});
+
+// 出車設為現在（日期＋時間一併更新）
+$('nowBtn').addEventListener('click', () => {
+  const now = new Date();
+  $('dout').value = localDateStr(now);
+  $('tout').value = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  render();
+});
+
+// 快捷修正按鈕
+$('quickFixBtn').addEventListener('click', () => {
+  const din = $('din').value || localDateStr(new Date());
+  const dout = $('dout').value || din;
+  if (dout === din){
+    $('dout').value = addDaysStr(din, 1);
+  } else {
+    $('dout').value = din;
+  }
+  render();
+});
+
+// 15 分鐘寬限開關
+$('graceBtn').addEventListener('click', () => {
+  graceOn = !graceOn;
+  render();
+});
+
+// 一鍵重設
+$('resetBtn').addEventListener('click', () => {
+  initDefaultDates();
+  $('tin').value = '09:30';
+  $('tout').value = '18:30';
+  $('spend').value = '0';
+  $('free').value = '0';
+  graceOn = false;
+  bonusState.shkp = false;
+  bonusState.gold = false;
+  bonusState.special = false;
+  render();
+});
+
+// 基本免費時數（鎖定 0–3）
+function clampFreeInput(){
+  const raw = $('free').value;
+  if (raw === '') { render(); return; }
+  const val = parseFloat(raw);
+  if (!isNaN(val)){
+    if (val > BASE_FREE_MAX) $('free').value = BASE_FREE_MAX;
+    else if (val < 0) $('free').value = 0;
+  }
+  render();
+}
+$('free').addEventListener('input', clampFreeInput);
+$('free').addEventListener('change', () => {
+  $('free').value = Math.max(0, Math.min(BASE_FREE_MAX, Math.floor(parseFloat($('free').value) || 0)));
+  render();
+});
+
+// 消費金額 → 自動換算基本免費時數
 function applySpend(){
+  const raw = $('spend').value;
+  if (raw !== '' && parseFloat(raw) < 0) $('spend').value = 0;
   const amt = Math.max(0, parseFloat($('spend').value) || 0);
   $('free').value = spendToHours(amt);
   render();
 }
 $('spend').addEventListener('input', applySpend);
-$('spend').addEventListener('change', applySpend);
+$('spend').addEventListener('change', () => {
+  $('spend').value = Math.max(0, parseFloat($('spend').value) || 0);
+  applySpend();
+});
 
+// 快選按鈕
 document.querySelectorAll('.fchip').forEach(c => {
   c.addEventListener('click', () => { $('free').value = c.dataset.v; render(); });
 });
 document.querySelectorAll('.schip').forEach(c => {
   c.addEventListener('click', () => { $('spend').value = c.dataset.v; applySpend(); });
 });
-document.querySelectorAll('.obtn').forEach(b => {
-  b.addEventListener('click', () => {
-    dayOffset = Number(b.dataset.d);
-    forceSameDay = (dayOffset === 0);
+
+// 額外優惠按鈕（各 +1 小時，可多選）
+document.querySelectorAll('.bchip').forEach(c => {
+  c.addEventListener('click', () => {
+    const k = c.dataset.key;
+    bonusState[k] = !bonusState[k];
     render();
   });
 });
 
+// 明細開關
+$('detailBtn').addEventListener('click', () => {
+  detailVisible = !detailVisible;
+  render();
+});
+
+// 一鍵複製結果
+let copyTimer = null;
+$('copyBtn').addEventListener('click', () => {
+  if (!lastSummaryText) return;
+  const done = () => {
+    $('copyBtn').textContent = '✓ 已複製';
+    $('copyBtn').classList.add('done');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      $('copyBtn').textContent = '複製結果';
+      $('copyBtn').classList.remove('done');
+    }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummaryText).then(done).catch(() => fallbackCopy(lastSummaryText, done));
+  } else {
+    fallbackCopy(lastSummaryText, done);
+  }
+});
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+initDefaultDates();
 render();
 </script>
 </body>
